@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#160f18">
+  <title>Для тебя ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="grain"></div>
+
+  <main>
+    <section class="welcome" id="welcome" aria-label="Приветствие">
+      <div class="eyebrow"><span></span> маленький сюрприз <span></span></div>
+      <div class="welcome-flower" aria-hidden="true">✿</div>
+      <h1>Для самой<br><em>прекрасной</em></h1>
+      <p class="subtitle">Я приготовил для тебя кое-что особенное</p>
+      <button class="open-button" id="openButton" type="button">
+        Открыть букет <span aria-hidden="true">♡</span>
+      </button>
+      <p class="hint">с любовью, только для тебя</p>
+    </section>
+
+    <section class="bouquet-page" id="bouquetPage" aria-label="Твой букет" hidden>
+      <button class="back-button" id="backButton" type="button">← Вернуться</button>
+      <div class="bouquet-content">
+        <div class="eyebrow"><span></span> этот букет — только для тебя <span></span></div>
+        <h2>Ты делаешь мир <em>красивее</em> <span class="title-heart">♥</span></h2>
+        <div class="bouquet-frame">
+          <div class="frame-glow"></div>
+          <video class="bouquet" id="bouquetVideo" muted loop playsinline preload="metadata">
+            <source src="video/lily_bouquet.mp4" type="video/mp4">
+            Твой браузер не поддерживает воспроизведение видео.
+          </video>
+          <div class="corner corner-tl"></div><div class="corner corner-tr"></div>
+          <div class="corner corner-bl"></div><div class="corner corner-br"></div>
+        </div>
+        <p class="message">Пусть у тебя всегда будет повод улыбаться.</p>
+        <div class="heart">♡</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const welcome = document.getElementById('welcome');
+    const bouquetPage = document.getElementById('bouquetPage');
+    const video = document.getElementById('bouquetVideo');
+    const openButton = document.getElementById('openButton');
+    const backButton = document.getElementById('backButton');
+
+    openButton.addEventListener('click', async () => {
+      welcome.classList.add('leaving');
+      window.setTimeout(async () => {
+        welcome.hidden = true;
+        bouquetPage.hidden = false;
+        requestAnimationFrame(() => bouquetPage.classList.add('visible'));
+        try {
+          await video.play();
+        } catch (error) {
+          console.warn('Не удалось автоматически запустить видео:', error);
+        }
+      }, 550);
+    });
+
+    backButton.addEventListener('click', () => {
+      video.pause();
+      video.currentTime = 0;
+      bouquetPage.classList.remove('visible');
+      window.setTimeout(() => {
+        bouquetPage.hidden = true;
+        welcome.hidden = false;
+        welcome.classList.remove('leaving');
+      }, 450);
+    });
+  </script>
+</body>
+</html>
